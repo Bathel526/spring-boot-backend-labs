@@ -1,0 +1,320 @@
+{
+	"info": {
+		"_postman_id": "d3651ad9-0027-4f0d-9e70-42a7b90c42ae",
+		"name": "FitnessTracker",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38821689"
+	},
+	"item": [
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "getAllUsers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{server_v1}}/users",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllBasicInformationAboutUsers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{server_v1}}/users/simple",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"users",
+								"simple"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getUserById",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{server_v1}}/users/{{user_id}}",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"users",
+								"{{user_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getUserByEmail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{server_v1}}/users/email?email={{email}}",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"users",
+								"email"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "{{email}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getUsersOlderThanGiven",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{server_v1}}/users/older/{{date_user}}",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"users",
+								"older",
+								"{{date_user}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "addUser",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstName\": \"Mike\",\r\n    \"lastName\": \"Scott\",\r\n    \"birthdate\": \"1999-09-29\",\r\n    \"email\": \"mike.scott@domain.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{server_v1}}/users",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "deleteUser",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{server_v1}}/users/{{user_id}}",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"users",
+								"{{user_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateUser",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstName\": \"Mike\",\r\n    \"lastName\": \"Scott\",\r\n    \"birthdate\": \"1999-09-29\",\r\n    \"email\": \"mike.scott@domain.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{server_v1}}/users/{{user_id}}",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"users",
+								"{{user_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "All user related endpoints."
+		},
+		{
+			"name": "Training",
+			"item": [
+				{
+					"name": "getAllTrainings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{server_v1}}/trainings",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"trainings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllTrainingsForDedicatedUser",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{server_v1}}/trainings/{{user_id}}",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"trainings",
+								"{{user_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllFinishedTrainingsAfterTime",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{server_v1}}/trainings/finished/{{date_training}}",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"trainings",
+								"finished",
+								"{{date_training}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getAllTrainingByActivityType",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{server_v1}}/trainings/activityType?activityType={{activity_type}}",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"trainings",
+								"activityType"
+							],
+							"query": [
+								{
+									"key": "activityType",
+									"value": "{{activity_type}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "createTraining",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\": {{user_id}},\r\n    \"startTime\": \"2024-04-01T11:00:00\",\r\n    \"endTime\": \"2024-04-01T11:00:00\",\r\n    \"activityType\": \"RUNNING\",\r\n    \"distance\": 10.52,\r\n    \"averageSpeed\": 8.2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{server_v1}}/trainings",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"trainings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateTraining",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"startTime\": \"2024-04-01T11:00:00\",\r\n    \"endTime\": \"2024-04-01T11:00:00\",\r\n    \"activityType\": \"RUNNING\",\r\n    \"distance\": 10.52,\r\n    \"averageSpeed\": 8.2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{server_v1}}/trainings/{{training_id}}",
+							"host": [
+								"{{server_v1}}"
+							],
+							"path": [
+								"trainings",
+								"{{training_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "All training related endpoints."
+		}
+	]
+}

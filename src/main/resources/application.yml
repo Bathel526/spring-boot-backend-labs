@@ -1,0 +1,27 @@
+spring:
+  profiles:
+    active: loadInitialData, listener, email
+  datasource:
+    url: "jdbc:h2:mem:testdb"
+    driver-class-name: "org.h2.Driver"
+    username: "sa"
+    password: "password"
+  h2:
+    console:
+      enabled: true
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 2525
+    username: 6a12471540b870
+    password: cc8a504e8a6e3b
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+mail:
+  from: ${spring.mail.username}@${spring.mail.host}
+server:
+  port: 8090
